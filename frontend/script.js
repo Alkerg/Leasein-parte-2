@@ -41,11 +41,11 @@ button_submit.addEventListener("click", async function(event) {
                     if(fields[key]) showError(fields[key], message);
                 }
             }
-            showMessage("Gracias por contactarnos :)");
+            showMessage(result.mensaje);
             return;
         }
 
-        showMessage(result.mensaje);
+        showMessage("Gracias por contactarnos :)");
         document.querySelector("form").reset();
 
     }catch(error){
