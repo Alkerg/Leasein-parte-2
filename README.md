@@ -9,6 +9,11 @@ Formulario web con nombre, email (opcional) y mensaje. El frontend valida los ca
 - **Base de datos:** MySQL 8.4
 - **Contenedores:** Docker y Docker Compose
 
+## Depliegue en producción
+
+- **Frontend**: https://frontend-production-c14b4756.up.railway.app
+- **Backed**: https://backend-production-6e08ef59.up.railway.app
+
 ## Despliegue local con Docker
 
 **Requisito:** tener instalado [Docker Desktop](https://www.docker.com/products/docker-desktop/), o Docker con Docker Compose.
