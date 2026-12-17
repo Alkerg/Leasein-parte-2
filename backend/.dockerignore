@@ -1,2 +1,8 @@
 Dockerfile
 .dockerignore
+database/
+.env
+*.md
+*.log
+.vscode/
+.idea/
