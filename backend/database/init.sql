@@ -3,5 +3,5 @@ CREATE TABLE IF NOT EXISTS Contactos (
     nombre      VARCHAR(100) NOT NULL,
     email       VARCHAR(150) NULL,
     mensaje     TEXT         NOT NULL,
-    fecha_envio DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    fecha_envio DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
