@@ -1,14 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Formulario</title>
+    <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
 </head>
 <body>
     <main>
         <form action="">
+            <h1 class="form-title">Formulario</h1>
+
             <label for="name">
                 Nombre
                 <input type="text" id="name" name="name" placeholder="Nombre" required>
@@ -23,8 +26,9 @@
 
             <label for="message">
                 Mensaje
-                <input type="text" id="message" name="message" placeholder="Mensaje" required>
+                <textarea id="message" name="message" placeholder="Mensaje" required></textarea>
                 <span class="inputError"></span>
+                <span class="tooltip" id="message-tip" role="tooltip">No compartas datos sensibles</span>
             </label>
 
             <button id="button_submit" type="submit">Enviar</button>
