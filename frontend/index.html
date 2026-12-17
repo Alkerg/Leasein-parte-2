@@ -4,27 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Formulario</title>
+    <script src="script.js" defer></script>
 </head>
 <body>
     <main>
         <form action="">
             <label for="name">
                 Nombre
-                <input type="text" id="name" name="name" placeholder="Nombre">
+                <input type="text" id="name" name="name" placeholder="Nombre" required>
+                <span class="inputError"></span>
             </label>
 
             <label for="email">
                 Email
-                <input type="email" id="email" name="email" placeholder="Email">
+                <input type="email" id="email" name="email" placeholder="Email" required>
+                <span class="inputError"></span>
             </label>
 
             <label for="message">
                 Mensaje
-                <input type="text" id="message" name="message" placeholder="Mensaje">
+                <input type="text" id="message" name="message" placeholder="Mensaje" required>
+                <span class="inputError"></span>
             </label>
 
-            <button type="submit">Enviar</button>
+            <button id="button_submit" type="submit">Enviar</button>
         </form>
+
+        <span class="send_message"></span>
+
     </main>
 </body>
 </html>
