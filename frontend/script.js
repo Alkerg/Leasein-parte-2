@@ -6,6 +6,10 @@ const input_email = document.getElementById("email");
 const input_message = document.getElementById("message");
 const button_submit = document.getElementById("button_submit");
 const send_message = document.querySelector(".send_message");
+const tooltip = document.getElementById("message-tip");
+
+input_message.addEventListener("input", () => tooltip.classList.add("visible"));
+input_message.addEventListener("blur", () => tooltip.classList.remove("visible"));
 
 button_submit.addEventListener("click", async function(event) {
     event.preventDefault();
