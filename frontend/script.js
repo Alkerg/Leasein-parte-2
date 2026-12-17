@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:3000/api/contact"
+const API_URL = window.APP_CONFIG.API_URL;
 
 const input_name = document.getElementById("name");
 const input_email = document.getElementById("email");
@@ -18,35 +18,41 @@ button_submit.addEventListener("click", async function(event) {
     if(!validateForm()) return;
 
     const data = {
-        name: input_name.value,
+        nombre: input_name.value,
         email: input_email.value,
-        message: input_message.value
+        mensaje: input_message.value
     };
 
     button_submit.disabled = true;
 
     try{
-
-        /* const response = await fetch(API_URL, {
+        const response = await fetch(API_URL, {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify(data)
         });
-        const result = await response.json(); */
-        console.log(data);
-        showMessage("Formulario enviado correctamente");
+
+        const result = await response.json();
+
+        if(!response.ok){
+            if(result.errores){
+                const fields = { nombre: input_name, email: input_email, mensaje: input_message };
+                for(const [key, message] of Object.entries(result.errores)){
+                    if(fields[key]) showError(fields[key], message);
+                }
+            }
+            showMessage("Gracias por contactarnos :)");
+            return;
+        }
+
+        showMessage(result.mensaje);
+        document.querySelector("form").reset();
 
     }catch(error){
-
         console.error("Error al enviar el formulario:", error);
         showMessage("Error al enviar el formulario");
-
     }finally{
-
         button_submit.disabled = false;
-
     }
 
 });

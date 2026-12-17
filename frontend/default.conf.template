@@ -1,0 +1,14 @@
+server {
+    listen ${PORT};
+    root /usr/share/nginx/html;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    # La configuración cambia por entorno: que el navegador no la guarde en caché
+    location = /config.js {
+        add_header Cache-Control "no-store";
+    }
+}
